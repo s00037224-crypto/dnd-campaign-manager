@@ -1,0 +1,157 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Elena Rossi",
+      "email": "elena@example.com",
+      "password": "password123",
+      "role": "DM"
+    },
+    {
+      "id": 2,
+      "name": "Marco Bianchi",
+      "email": "marco@example.com",
+      "password": "password123",
+      "role": "Player"
+    },
+    {
+      "id": 3,
+      "name": "Sara Verdi",
+      "email": "sara@example.com",
+      "password": "password123",
+      "role": "Player"
+    }
+  ],
+  "characters": [
+    {
+      "id": 1,
+      "ownerId": 2,
+      "type": "PG",
+      "name": "Thalion Sylvaris",
+      "race": "Elf",
+      "charClass": "Wizard",
+      "level": 3,
+      "description": "Mago curioso, cerca antichi tomi nelle rovine di Valdoria.",
+      "campaignId": 1
+    },
+    {
+      "id": 2,
+      "ownerId": 3,
+      "type": "PG",
+      "name": "Brunhilda Pugnodiferro",
+      "race": "Dwarf",
+      "charClass": "Fighter",
+      "level": 3,
+      "description": "Veterana di mille battaglie, protegge il gruppo in prima linea.",
+      "campaignId": 1
+    },
+    {
+      "id": 3,
+      "ownerId": 2,
+      "type": "PG",
+      "name": "Kira Piedeleste",
+      "race": "Halfling",
+      "charClass": "Rogue",
+      "level": 1,
+      "description": "Ladruncola agile, non ancora assegnata a nessuna campagna.",
+      "campaignId": null
+    },
+    {
+      "id": 4,
+      "ownerId": 3,
+      "type": "PG",
+      "name": "Zephyr",
+      "race": "Tiefling",
+      "charClass": "Warlock",
+      "level": 2,
+      "description": "Stringe patti pericolosi con un patrono misterioso.",
+      "campaignId": null
+    },
+    {
+      "id": 5,
+      "ownerId": 1,
+      "type": "NPC",
+      "name": "Maestro Orlando",
+      "race": "Human",
+      "charClass": "Cleric",
+      "level": 5,
+      "description": "Anziano chierico del villaggio, offre guarigione e indizi.",
+      "campaignId": 1
+    },
+    {
+      "id": 6,
+      "ownerId": 1,
+      "type": "NPC",
+      "name": "Vesna la Contrabbandiera",
+      "race": "Half-Elf",
+      "charClass": "Bard",
+      "level": 4,
+      "description": "Vende informazioni a chi paga meglio.",
+      "campaignId": 1
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 1,
+      "dmId": 1,
+      "title": "Le Ombre di Valdoria",
+      "description": "Un villaggio di confine è assediato da creature della notte. Qualcuno ha risvegliato qualcosa nelle antiche rovine."
+    },
+    {
+      "id": 2,
+      "dmId": 1,
+      "title": "La Maledizione di Porto Sale",
+      "description": "Una città portuale è in preda a una strana malattia che arriva dal mare."
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "campaignId": 1,
+      "title": "Arrivo a Valdoria",
+      "date": "2026-10-04",
+      "notes": "Il gruppo incontra Maestro Orlando e scopre le prime tracce nel bosco."
+    },
+    {
+      "id": 2,
+      "campaignId": 1,
+      "title": "Le rovine sepolte",
+      "date": "2026-10-18",
+      "notes": "Esplorazione delle rovine e primo scontro con degli spettri."
+    },
+    {
+      "id": 3,
+      "campaignId": 1,
+      "title": "Il patto di Vesna",
+      "date": "2026-11-08",
+      "notes": "Vesna offre una mappa in cambio di un favore."
+    },
+    {
+      "id": 4,
+      "campaignId": 2,
+      "title": "Sbarco a Porto Sale",
+      "date": "2026-12-05",
+      "notes": "Sessione zero: presentazione dei personaggi e della città."
+    }
+  ],
+  "homebrew": [
+    {
+      "id": 1,
+      "dmId": 1,
+      "name": "Goblin Cannoniere",
+      "monsterType": "Humanoid",
+      "challengeRating": 1,
+      "hitPoints": 22,
+      "description": "Goblin armato di una piccola bombarda rudimentale."
+    },
+    {
+      "id": 2,
+      "dmId": 1,
+      "name": "Spettro di Valdoria",
+      "monsterType": "Undead",
+      "challengeRating": 3,
+      "hitPoints": 45,
+      "description": "Anima inquieta legata alle rovine, attacca chi disturba la sua tomba."
+    }
+  ]
+}
