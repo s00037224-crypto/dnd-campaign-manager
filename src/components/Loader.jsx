@@ -1,7 +1,7 @@
 import { Spinner } from "react-bootstrap";
 
 // Reusable loading indicator (conditional rendering helper).
-export default function Loader({ text = "Loading..." }) {
+function Loader({ text = "Loading..." }) {
   return (
     <div className="text-center my-5">
       <Spinner animation="border" role="status" variant="primary" />
@@ -9,3 +9,4 @@ export default function Loader({ text = "Loading..." }) {
     </div>
   );
 }
+export default Loader;

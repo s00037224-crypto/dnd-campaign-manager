@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import CustomNavbar from "./components/CustomNavbar.jsx";
 import Home from "./pages/Home.jsx";
 import Register from "./pages/Register.jsx";
-import Detail from "./pages/Detail.jsx";
+import MonsterDetail from "./pages/MonsterDetail.jsx";
 import DmDashboard from "./pages/DmDashboard.jsx";
 import Footer from "./components/Footer.jsx";
 import Compendium from "./pages/Compendium.jsx";
@@ -22,7 +22,10 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/compendium" element={<Compendium />} />
-        <Route path="/compendium/:category/:index" element={<Detail />} />
+        <Route
+          path="/compendium/:category/:index"
+          element={<MonsterDetail />}
+        />
         <Route path="/characters" element={<Character />} />
         <Route path="/characters/new" element={<CharacterForm />} />
         <Route path="/dm-dashboard" element={<DmDashboard />} />

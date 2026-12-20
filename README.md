@@ -10,7 +10,7 @@ Il progetto è stato realizzato per il corso di Frontend Programming di Epicode 
 
 ## Funzionalità
 
-- [ ] Consultazione del Compendium (mostri e incantesimi) con filtri e paginazione
+- [ ] Consultazione dei mostri con ricerca per nome, filtro per livello di sfida e paginazione
 - [ ] Pagina di dettaglio per ogni mostro o incantesimo
 - [ ] Registrazione e login (autenticazione simulata)
 - [ ] Gestione dei personaggi: creazione, modifica ed eliminazione
@@ -29,20 +29,20 @@ Il progetto è stato realizzato per il corso di Frontend Programming di Epicode 
 
 ## Pagine
 
-| Percorso                       | Pagina                                                                                                            | Accesso                                  |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `/`                            | Home: introduzione, percorsi principali e mostro casuale                                                          | Tutti                                    |
-| `/login`                       | Login                                                                                                             | Visitatori                               |
-| `/register`                    | Registrazione                                                                                                     | Visitatori                               |
-| `/compendium`                  | Elenco di mostri e incantesimi con filtri e paginazione                                                           | Tutti                                    |
-| `/compendium/:category/:index` | Dettaglio di un mostro o di un incantesimo                                                                        | Tutti                                    |
-| `/characters`                  | I miei personaggi                                                                                                 | Utenti loggati                           |
-| `/characters/new`              | Creazione di un personaggio (e modifica, riusando lo stesso form)                                                 | Utenti loggati                           |
-| `/dm`                          | Dashboard del DM                                                                                                  | Solo DM                                  |
-| `/campaign/:id`                | Dettaglio campagna: comandi di gestione per il DM proprietario, sola consultazione per i giocatori della campagna | Utenti loggati con accesso alla campagna |
-| `*`                            | Pagina 404                                                                                                        | Tutti                                    |
+| Percorso                       | Pagina                                                                                                            | Accesso previsto                         | Stato       |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
+| `/`                            | Home: introduzione, percorsi principali e mostro casuale                                                          | Tutti                                    | Segnaposto  |
+| `/login`                       | Login                                                                                                             | Visitatori                               | Segnaposto  |
+| `/register`                    | Registrazione                                                                                                     | Visitatori                               | Segnaposto  |
+| `/compendium`                  | Elenco dei mostri con ricerca per nome, filtro per livello di sfida e paginazione                                 | Tutti                                    | Completata  |
+| `/compendium/:category/:index` | Dettaglio di un mostro (per ora la categoria prevista è solo `monsters`)                                          | Tutti                                    | Completata  |
+| `/characters`                  | I miei personaggi                                                                                                 | Utenti loggati                           | Segnaposto  |
+| `/characters/new`              | Creazione di un personaggio (e modifica, riusando lo stesso form)                                                 | Utenti loggati                           | Segnaposto  |
+| `/dm-dashboard`                | Dashboard del DM                                                                                                  | Solo DM                                  | Segnaposto  |
+| `/campaign/:id`                | Dettaglio campagna: comandi di gestione per il DM proprietario, sola consultazione per i giocatori della campagna | Utenti loggati con accesso alla campagna | Da creare   |
+| `*`                            | Pagina 404                                                                                                        | Tutti                                    | Completata  |
 
-**TODO:** aggiornare con i percorsi reali quando le rotte sono definite.
+Le rotte sono definite in `src/App.jsx`. La colonna "Accesso previsto" indica il comportamento finale: le rotte protette per ruolo non sono ancora applicate. Le pagine "Segnaposto" esistono come rotta ma non hanno ancora il contenuto.
 
 ## Form con validazione
 
@@ -104,10 +104,11 @@ Il progetto è stato realizzato per il corso di Frontend Programming di Epicode 
 
 ## Variabili d'ambiente
 
-| Variabile              | Descrizione                     | Esempio                            |
-| ---------------------- | ------------------------------- | ---------------------------------- |
-| `VITE_DND_API_URL`     | Indirizzo base della D&D 5e API | `https://www.dnd5eapi.co/api/2014` |
-| `VITE_JSON_SERVER_URL` | Indirizzo di JSON Server        | `http://localhost:3001`            |
+| Variabile              | Descrizione                                                   | Esempio                            |
+| ---------------------- | ------------------------------------------------------------- | ---------------------------------- |
+| `VITE_DND_API_URL`     | Indirizzo base della D&D 5e API                               | `https://www.dnd5eapi.co/api/2014` |
+| `VITE_JSON_SERVER_URL` | Indirizzo di JSON Server                                      | `http://localhost:3001`            |
+| `VITE_DND_HOST`        | Indirizzo del sito dell'API, usato per le immagini dei mostri | `https://www.dnd5eapi.co`          |
 
 Dopo ogni modifica al file `.env` bisogna riavviare `npm run dev`.
 
@@ -135,6 +136,9 @@ Il file `db.json` contiene i dati di partenza. Collezioni previste (struttura pr
 - **Autorizzazioni nell'interfaccia:** JSON Server non applica permessi, quindi i controlli sui ruoli e sulla proprietà delle campagne sono gestiti dalle rotte protette e dai componenti.
 - **Personaggi e campagne:** ogni personaggio appartiene al massimo a una campagna (campo `campaignId`), e in una campagna ogni giocatore può avere un solo personaggio. Questa regola non vale per gli NPC del DM.
 - **Pagina campagna unica:** una sola rotta dinamica mostra contenuti diversi in base a chi la visita.
+- **Filtro per livello di sfida (Compendium):** il filtro usa il parametro `challenge_rating` dell'API D&D 5e. Nei test, con valori decimali (1/8, 1/4, 1/2) l'API ignora il filtro e restituisce l'intero elenco dei mostri, quindi il menu offre solo i livelli interi da 0 a 30. I mostri con livello di sfida frazionario restano consultabili scegliendo "Tutti" o cercandoli per nome.
+- **Ricerca e paginazione nel Compendium:** l'API restituisce l'elenco dei mostri con solo nome, indice e indirizzo. La ricerca per nome e la paginazione (12 mostri per pagina) sono quindi gestite nel browser, mentre il livello di sfida è un parametro della richiesta.
+- **Immagini dei mostri:** l'indirizzo dell'immagine è costruito a partire dall'indice del mostro. Se un mostro non ha l'immagine, la card mostra un'immagine di riserva.
 
 ## Struttura del progetto
 
@@ -142,10 +146,19 @@ Il file `db.json` contiene i dati di partenza. Collezioni previste (struttura pr
 src/
   assets/        immagini e font
   components/    componenti riutilizzabili
-  pages/         una componente per ogni pagina
-  redux/         store e slice
-
+    CustomNavbar, Footer            layout
+    Loader, ErrorMessage            stati di caricamento ed errore
+    SearchMonster, ChallengerFilter, MonsterFilters   filtri del Compendium
+    MonsterCard, PaginationBar      elenco dei mostri
+    MonsterHeader, MonsterStats, MonsterAbilityScores,
+    MonsterInfoList, MonsterTraitList                 sezioni del dettaglio mostro
+  pages/         un componente per ogni pagina
+    Home, Login, Register, Compendium, MonsterDetail,
+    Character, CharacterForm, DmDashboard, NotFound
+  redux/         store e slice (al momento solo l'autenticazione)
 ```
+
+La pagina `MonsterDetail` si occupa di caricare i dati e li passa ai componenti `Monster*`, che si limitano a mostrarli.
 
 **TODO:** aggiornare con la struttura reale a fine progetto.
 

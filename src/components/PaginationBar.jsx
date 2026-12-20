@@ -12,7 +12,7 @@ export default function PaginationBar({
         onClick={() => onPageChange(currentPage - 1)}
       />
       <Pagination.Item disabled>
-        Pagina {currentPage} di {totalPages}
+        Page {currentPage} of {totalPages}
       </Pagination.Item>
       <Pagination.Next
         disabled={currentPage === totalPages}

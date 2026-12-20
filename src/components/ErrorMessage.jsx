@@ -1,7 +1,7 @@
 import { Alert } from "react-bootstrap";
 
 // Reusable error banner.
-export default function ErrorMessage({ message }) {
+function ErrorMessage({ message }) {
   if (!message) return null;
   return (
     <Alert variant="danger" className="my-3">
@@ -9,3 +9,4 @@ export default function ErrorMessage({ message }) {
     </Alert>
   );
 }
+export default ErrorMessage;

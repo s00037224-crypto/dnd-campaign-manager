@@ -1,6 +1,6 @@
 import { Container } from "react-bootstrap";
 
-export default function Footer() {
+function Footer() {
   return (
     <footer>
       <Container className="text-center">
@@ -9,3 +9,4 @@ export default function Footer() {
     </footer>
   );
 }
+export default Footer;
