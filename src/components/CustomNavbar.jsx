@@ -1,8 +1,7 @@
 import { Navbar, Nav, Container, NavDropdown } from "react-bootstrap";
 import { NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../redux/slice/authSlice.js";
-import { login } from "../redux/slice/authSlice.js";
+import { logoutUser } from "../redux/action/authActions.js";
 
 function CustomNavbar() {
   const user = useSelector((state) => state.auth.user);
@@ -40,13 +39,7 @@ function CustomNavbar() {
                 <Nav.Link as={NavLink} to="/register">
                   Register
                 </Nav.Link>
-                <Nav.Link
-                  as={NavLink}
-                  to="/login"
-                  onClick={() =>
-                    dispatch(login({ name: "John Doe", role: "Player" }))
-                  }
-                >
+                <Nav.Link as={NavLink} to="/login">
                   Login
                 </Nav.Link>
               </>
@@ -54,7 +47,7 @@ function CustomNavbar() {
               <NavDropdown title={user.name} id="basic-nav-dropdown">
                 <NavDropdown.Item
                   onClick={() => {
-                    dispatch(logout());
+                    dispatch(logoutUser());
                   }}
                 >
                   Logout

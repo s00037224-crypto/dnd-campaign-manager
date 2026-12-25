@@ -1,10 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "./slice/authSlice";
+import authReducer from "./reducer/authReducer.js";
+import monsterReducer from "./reducer/monsterReducer.js";
 
-// Global Redux store. Redux Toolkit wires in the Thunk middleware
-// automatically, so all the createAsyncThunk actions just work.
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    monsters: monsterReducer,
   },
 });

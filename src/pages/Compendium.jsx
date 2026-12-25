@@ -5,18 +5,25 @@ import Loading from "../components/Loader.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import PaginationBar from "../components/PaginationBar";
 import MonsterFilters from "../components/MonsterFilters.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchMonsters } from "../redux/action/monsterActions.js";
 
 //costant for the API URL, read from environment variables
-const API_URL = import.meta.env.VITE_DND_API_URL;
+//const API_URL = import.meta.env.VITE_DND_API_URL;
 const PAGE_SIZE = 12;
 
 function Compendium() {
-  const [monsters, setMonsters] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  //const [monsters, setMonsters] = useState([]);
+  //const [error, setError] = useState(null);
+  //const [loading, setLoading] = useState(true);
+
+  const dispatch = useDispatch();
+  const list = useSelector((state) => state.monsters.list);
+  const error = useSelector((state) => state.monsters.error);
+  const loading = useSelector((state) => state.monsters.loading);
 
   const [challengeRating, setChallengeRating] = useState("");
-
+  const monsters = list[challengeRating] || [];
   // State for filters
   const [search, setSearch] = useState("");
   const filteredMonsters = monsters.filter((monster) =>
@@ -40,18 +47,13 @@ function Compendium() {
   const handleChallengeRatingChange = (value) => {
     setChallengeRating(value);
     setCurrentPage(1);
-    setLoading(true);
-    setError(null);
   };
 
   const handleReset = () => {
     setSearch("");
     setCurrentPage(1);
-    if (challengeRating !== "") {
-      setChallengeRating("");
-      setLoading(true);
-      setError(null);
-    }
+
+    setChallengeRating("");
   };
 
   const handlePageChange = (page) => {
@@ -60,27 +62,8 @@ function Compendium() {
   };
 
   useEffect(() => {
-    const fetchMonsters = async () => {
-      // filtro per challenge rating
-      const query = challengeRating
-        ? `?challenge_rating=${challengeRating}`
-        : "";
-      try {
-        const response = await fetch(`${API_URL}/monsters${query}`);
-        if (!response.ok) {
-          throw new Error(`Error ${response.status}`);
-        }
-        const data = await response.json();
-        setMonsters(data.results);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchMonsters();
-  }, [challengeRating]);
+    dispatch(fetchMonsters(challengeRating));
+  }, [challengeRating, dispatch]);
 
   return (
     <>
