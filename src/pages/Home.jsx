@@ -22,10 +22,10 @@ function Home() {
         {user ? (
           <Col>
             <PathCard
-              title="Create a Character"
+              title="Manage Your Characters"
               text="Create and manage your Dungeons & Dragons characters."
-              to="/characters/new"
-              buttonText="Create Character"
+              to="/characters"
+              buttonText="Manage your Characters"
             />
           </Col>
         ) : (
